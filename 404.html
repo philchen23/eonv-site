@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page not found — Eon V</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#f5f1ea" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f5f1ea;color:#1a1814;font-family:'DM Sans',system-ui,sans-serif;text-align:center;padding:2rem max(16px,env(safe-area-inset-right,0px)) 2rem max(16px,env(safe-area-inset-left,0px));box-sizing:border-box}a{color:#1a1814;text-decoration:none;border-bottom:1px solid #2f5a34}a:hover{color:#2f5a34}
+    main { max-width: 34rem; }
+    .label { font-size: 11.5px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #8a847c; margin: 0 0 1.25rem; }
+    h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 300; font-size: clamp(38px, 7vw, 60px); line-height: 1.08; margin: 0 0 1.25rem; text-wrap: balance; }
+    p { font-size: 16px; line-height: 1.65; color: #4a4640; margin: 0 0 2rem; }
+    ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; justify-content: center; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="label">Eon V · page not found</p>
+    <h1>This path doesn't lead anywhere.</h1>
+    <p>The page may have moved when the site was rebuilt. These will get you back on the path:</p>
+    <ul>
+      <li><a data-to="index.html" href="/">Home</a></li>
+      <li><a data-to="game-a.html" href="/game-a.html">Game A</a></li>
+      <li><a data-to="game-b.html" href="/game-b.html">Game B</a></li>
+      <li><a data-to="design-criteria.html" href="/design-criteria.html">Design criteria</a></li>
+      <li><a data-to="book/index.html" href="/book/index.html">The book</a></li>
+    </ul>
+  </main>
+  <script>
+    // This page is shown for any missing address, at any depth, so its links are built from the site's top folder:
+    // "/" on eonv.org, "/<repository>/" on a github.io test address.
+    (function () {
+      var top = /\.github\.io$/.test(location.hostname) ? "/" + location.pathname.split("/")[1] + "/" : "/";
+      document.querySelectorAll("a[data-to]").forEach(function (a) { a.href = top + a.getAttribute("data-to"); });
+    })();
+  </script>
+</body>
+</html>
