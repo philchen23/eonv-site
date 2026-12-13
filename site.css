@@ -57,6 +57,9 @@ nav[aria-label="Main"] {
 .nav-links a { font-family: var(--sans); font-size: 13.5px; letter-spacing: 0.04em; color: var(--ink-mid); text-decoration: none; padding: 4px 0; border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s; }
 .nav-links a:hover { color: var(--ink); }
 .nav-links a[aria-current] { color: var(--ink); border-bottom-color: var(--ink); }
+.nav-links a, .nav-logo { white-space: nowrap; }
+/* the Game B wiki link needs a wide bar; below that the footer still links it */
+@media (max-width: 900px) { .nav-links .nav-wiki { display: none; } }
 .nav-cta { font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-decoration: none; border: 1px solid var(--ink); padding: 7px 16px; border-radius: 2px; white-space: nowrap; transition: background 0.2s, color 0.2s; }
 .nav-cta:hover { background: var(--ink); color: var(--cream); }
 
@@ -353,7 +356,7 @@ footer { border-top: 1px solid var(--rule); }
   :root { --pad: 1.25rem; }
   body { font-size: 17px; }
   nav[aria-label="Main"] { flex-wrap: wrap; row-gap: 0.55rem; padding-top: 0.8rem; padding-bottom: 0.65rem; }
-  .nav-links { order: 3; width: 100%; gap: 1.5rem; }
+  .nav-links { order: 3; width: 100%; gap: 0.45rem 1.1rem; flex-wrap: wrap; }
   html { scroll-padding-top: 7rem; }
   .hero-inner { padding-top: 3rem; padding-bottom: 3rem; }
   .page-hero { padding-top: 3rem; padding-bottom: 3rem; }
@@ -760,3 +763,8 @@ nav[aria-label="Main"].is-scrolled { box-shadow: 0 10px 24px -20px rgba(26,24,20
 .hero-more { font-family: var(--sans); font-size: 14.5px; color: var(--ink-light); margin-top: 1.25rem; }
 .hero-more a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--green); padding-bottom: 1px; transition: color 0.2s; }
 .hero-more a:hover { color: var(--green); }
+
+/* very narrow phones: the nav links can take two rows, so anchors need more room under the bar */
+@media (max-width: 360px) {
+  html { scroll-padding-top: 8.75rem; }
+}
